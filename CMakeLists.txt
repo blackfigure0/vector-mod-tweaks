@@ -1,0 +1,51 @@
+cmake_minimum_required(VERSION 3.24)
+project(VectorTweaks VERSION 0.1.4 LANGUAGES CXX)
+
+include(CTest)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+option(TWEAKS_BUILD_MOD "Build the Vector Platform Windows x86 DLL" ${WIN32})
+
+function(tweaks_warnings target)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8)
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+endfunction()
+
+add_library(tweaks-settings STATIC src/preferences.cpp)
+target_include_directories(tweaks-settings PUBLIC src)
+target_compile_features(tweaks-settings PUBLIC cxx_std_20)
+tweaks_warnings(tweaks-settings)
+
+if(TWEAKS_BUILD_MOD)
+    if(NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+        message(FATAL_ERROR "Vector Tweaks requires Windows x86. Use the windows-x86 preset.")
+    endif()
+    find_package(vmod 0.1.25 CONFIG REQUIRED)
+    add_library(mod SHARED src/mod.cpp src/settings_page.cpp)
+    file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/mod.def" CONTENT "EXPORTS\n  vmod_start\n  vmod_stop\n")
+    target_sources(mod PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/mod.def")
+    target_link_libraries(mod PRIVATE tweaks-settings vmod::sdk)
+    tweaks_warnings(mod)
+    set_target_properties(mod PROPERTIES PREFIX "" RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIG>")
+endif()
+
+if(BUILD_TESTING)
+    add_executable(tweaks-settings-tests tests/preferences_tests.cpp)
+    target_link_libraries(tweaks-settings-tests PRIVATE tweaks-settings)
+    tweaks_warnings(tweaks-settings-tests)
+    add_test(NAME tweaks.settings COMMAND "${CMAKE_COMMAND}"
+        "-DSETTINGS_TEST=$<TARGET_FILE:tweaks-settings-tests>"
+        "-DMANIFEST=${CMAKE_CURRENT_SOURCE_DIR}/mod.json"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_manifest.cmake")
+
+    if(TWEAKS_BUILD_MOD)
+        add_executable(tweaks-module-tests tests/module_tests.cpp)
+        target_link_libraries(tweaks-module-tests PRIVATE vmod::sdk)
+        tweaks_warnings(tweaks-module-tests)
+        add_dependencies(tweaks-module-tests mod)
+        add_test(NAME tweaks.module COMMAND tweaks-module-tests $<TARGET_FILE:mod> "${CMAKE_CURRENT_SOURCE_DIR}/resources")
+    endif()
+endif()

@@ -1,0 +1,19 @@
+{
+  "Tweaks": "Tweaks",
+  "Play without automatic pausing": "Play without automatic pausing",
+  "Show tutorial prompts": "Show tutorial prompts",
+  "Skip the startup intro and logo": "Skip the startup intro and logo",
+  "Hide pause and restart buttons": "Hide pause and restart buttons",
+  "Fast loading": "Fast loading",
+  "Camera view (0–30%)": "Camera view (0–30%)",
+  "Enter a whole number from 0 to 30.": "Enter a whole number from 0 to 30.",
+  "On": "On",
+  "Off": "Off",
+  "Back": "Back",
+  "Changes are saved automatically.": "Changes are saved automatically.",
+  "Settings saved and applied.": "Settings saved and applied.",
+  "Settings saved. The change takes effect on the next launch.": "Settings saved. The change takes effect on the next launch.",
+  "Could not save settings. Your previous settings are unchanged.": "Could not save settings. Your previous settings are unchanged.",
+  "Settings saved, but could not be applied. Retrying.": "Settings saved, but could not be applied. Retrying.",
+  "Settings saved, but could not be applied. Try restarting the game.": "Settings saved, but could not be applied. Try restarting the game."
+}

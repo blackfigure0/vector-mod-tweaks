@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "vector.tweaks",
+  "name": "Vector Tweaks",
+  "author": "blackfigure0",
+  "license": "GPL-3.0-only",
+  "version": "0.1.4",
+  "sdk": ">=0.1.15 <0.2.0",
+  "abi": 1,
+  "entry": {
+    "windows-x86": "bin/mod.dll"
+  },
+  "settings": {
+    "background-play": {
+      "type": "bool",
+      "name": "Play without automatic pausing",
+      "default": true
+    },
+    "show-tutorials": {
+      "type": "bool",
+      "name": "Show tutorial prompts",
+      "default": false
+    },
+    "hide-gameplay-buttons": {
+      "type": "bool",
+      "name": "Hide pause and restart buttons",
+      "default": true
+    },
+    "skip-intro": {
+      "type": "bool",
+      "name": "Skip the startup intro and logo",
+      "default": true
+    },
+    "fast-loading": {
+      "type": "bool",
+      "name": "Fast loading",
+      "default": false
+    },
+    "camera-view-percent": {
+      "type": "int",
+      "name": "Camera view",
+      "min": 0,
+      "max": 30,
+      "default": 0
+    }
+  },
+  "resources": "resources"
+}

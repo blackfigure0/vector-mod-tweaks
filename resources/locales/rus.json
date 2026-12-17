@@ -1,0 +1,19 @@
+{
+  "Tweaks": "Дополнительно",
+  "Play without automatic pausing": "Без автоматической паузы",
+  "Show tutorial prompts": "Подсказки обучения",
+  "Skip the startup intro and logo": "Пропуск заставки и логотипа",
+  "Hide pause and restart buttons": "Скрыть кнопки паузы и повтора",
+  "Fast loading": "Быстрая загрузка",
+  "Camera view (0–30%)": "Обзор камеры (0–30%)",
+  "Enter a whole number from 0 to 30.": "Введите целое число от 0 до 30.",
+  "On": "Вкл.",
+  "Off": "Выкл.",
+  "Back": "Назад",
+  "Changes are saved automatically.": "Изменения сохраняются автоматически.",
+  "Settings saved and applied.": "Настройки сохранены и применены.",
+  "Settings saved. The change takes effect on the next launch.": "Настройки сохранены. Изменение вступит в силу при следующем запуске.",
+  "Could not save settings. Your previous settings are unchanged.": "Не удалось сохранить настройки.\nПредыдущие значения не изменены.",
+  "Settings saved, but could not be applied. Retrying.": "Настройки сохранены, но пока не применены.\nПовторяем попытку.",
+  "Settings saved, but could not be applied. Try restarting the game.": "Настройки сохранены, но не применены. Попробуйте перезапустить игру."
+}
